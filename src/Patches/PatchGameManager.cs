@@ -263,4 +263,35 @@ namespace BoomerangFoo.Patches
             return bars;
         }
     }
+
+    // Round intro: players are introduced one after another (SpawnPlayer runs per player, each with its own
+    // waits). Above 6 players, shorten every wait by 6/n so the whole intro takes about as long as with 6.
+    [HarmonyPatch(typeof(GameManager), "SpawnPlayer")]
+    class GameManagerSpawnPlayerIntroPatch
+    {
+        const int VanillaPlayers = 6;
+        static readonly System.Reflection.FieldInfo waitSeconds = AccessTools.Field(typeof(WaitForSeconds), "m_Seconds");
+
+        static void Postfix(ref IEnumerator __result)
+        {
+            int count = 0;
+            foreach (var p in GameManager.Instance.players)
+            {
+                if (p != null && p.gameObject.activeSelf) count++;   // tie breaker hides non-finalists
+            }
+            if (count <= VanillaPlayers || waitSeconds == null) return;
+            __result = Scaled(__result, (float)VanillaPlayers / count);
+        }
+
+        static IEnumerator Scaled(IEnumerator inner, float factor)
+        {
+            while (inner.MoveNext())
+            {
+                if (inner.Current is WaitForSeconds wait)
+                    yield return new WaitForSeconds((float)waitSeconds.GetValue(wait) * factor);
+                else
+                    yield return inner.Current;
+            }
+        }
+    }
 }
