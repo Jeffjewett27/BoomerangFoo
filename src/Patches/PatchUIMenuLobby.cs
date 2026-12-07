@@ -88,7 +88,8 @@ namespace BoomerangFoo.Patches
             Array.Resize(ref __instance.numBotsSlider.stringMap, prevLen + numExtra);
             for (int i = prevLen; i < prevLen + numExtra; i++)
             {
-                __instance.numBotsSlider.stringMap[i] = $"{i} (experimental)";
+                // 7-12 are fully supported; above that the lobby/HUD layouts get cramped
+                __instance.numBotsSlider.stringMap[i] = i > 12 ? $"{i} (experimental)" : $"{i}";
             }
             
             // Next clone UILobbyPlayer objects
