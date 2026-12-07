@@ -122,9 +122,25 @@
 		<Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(PluginsDir)" />
 		<!--<Exec Command="powershell -Command &quot;if (Test-Path '$(ReleaseZip)') { Remove-Item '$(ReleaseZip)' } ; Compress-Archive -Path $(ExportDir)\BoomerangFu\* -DestinationPath $(ReleaseZip)&quot;" Condition=" '$(OS)' == 'Windows_NT' " />-->
 		<Exec Condition=" '$(OS)' == 'Windows_NT' "
-			Command='tar -a -c -f "$(ReleaseZip)" -C "$(ExportDir)BoomerangFu" "*"' />
+			Command='"$(SystemRoot)\System32\tar.exe" -a -c -f "$(ReleaseZip)" -C "$(ExportDir)BoomerangFu" "*"' />
 
 		<Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(ExportDir)" SkipUnchangedFiles="true" />
+
+		<!-- Steam Deck / Linux installer: the .tar.gz keeps the executable bit that a plain .sh download loses.
+		     Windows tar can't read that bit from NTFS, so an mtree manifest sets mode 0755 explicitly.
+		     (.gitattributes keeps *.sh as LF.) -->
+		<PropertyGroup>
+			<LinuxInstallerName>bfoo-linux-install-latest</LinuxInstallerName>
+			<LinuxInstallerManifest>$(ExportDir)$(LinuxInstallerName).mtree</LinuxInstallerManifest>
+			<LinuxInstallerTar>$(ExportDir)$(LinuxInstallerName).tar.gz</LinuxInstallerTar>
+		</PropertyGroup>
+		<!-- written with PowerShell: tar's mtree parser rejects the CRLF line endings WriteLinesToFile produces -->
+		<Exec Condition=" '$(OS)' == 'Windows_NT' "
+			Command="powershell -NoProfile -Command &quot;[IO.File]::WriteAllText('$(LinuxInstallerManifest)', '#mtree' + [char]10 + '$(LinuxInstallerName).sh type=file mode=0755 uname=root gname=root' + [char]10)&quot;" />
+		<Exec Condition=" '$(OS)' == 'Windows_NT' " WorkingDirectory="$(ProjectDir).."
+			Command='"$(SystemRoot)\System32\tar.exe" -czf "$(LinuxInstallerTar)" "@$(LinuxInstallerManifest)"' />
+		<Delete Files="$(LinuxInstallerManifest)" />
+		<Copy SourceFiles="$(ProjectDir)..\$(LinuxInstallerName).sh" DestinationFolder="$(ExportDir)" />
 	</Target>
   
   <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
