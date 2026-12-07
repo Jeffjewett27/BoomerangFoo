@@ -66,6 +66,9 @@ namespace BoomerangFoo.Powerups
             numBoomerangs.SetGameStartCallback((gameMode, sliderIndex) => {
                 MultiBoomerangPowerup.Instance.BoomerangSplit = sliderIndex + 2;
             });
+
+            // Which of the split boomerangs a Teleport player goes to
+            TeleportMultiSelect.GenerateUI(SettingIds, $"customPowerup.{Name}.teleport", numBoomerangs.id);
         }
     }
 }

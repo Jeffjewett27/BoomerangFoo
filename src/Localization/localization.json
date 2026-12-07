@@ -668,5 +668,145 @@
     "translations": {
       "English": "%s%x"
     }
+  },
+  "ModifierBamboozleCollide": {
+    "description": "Bamboozle collide effect setting.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Spread"
+    }
+  },
+  "ModifierBamboozleCollideNone": {
+    "description": "Bamboozle collide effect: none.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "None"
+    }
+  },
+  "ModifierBamboozleCollidePass": {
+    "description": "Bamboozle collide effect: pass.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Pass"
+    }
+  },
+  "ModifierBamboozleCollideContagious": {
+    "description": "Bamboozle collide effect: contagious.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Contagious"
+    }
+  },
+  "ModifierBamboozleCollideNoneHint": {
+    "description": "Hint for no collide effect.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Regular"
+    }
+  },
+  "ModifierBamboozleCollidePassHint": {
+    "description": "Hint for pass collide effect.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Knock back to pass it off"
+    }
+  },
+  "ModifierBamboozleCollideContagiousHint": {
+    "description": "Hint for contagious collide effect.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Knock back to spread it"
+    }
+  },
+  "ModifierTeleportMultiSelect": {
+    "description": "Multi-boomerang: which boomerang a teleport goes to.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Teleport"
+    }
+  },
+  "ModifierTeleportMultiSelectRandom": {
+    "description": "Teleport multi-select: random.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Random"
+    }
+  },
+  "ModifierTeleportMultiSelectDirectional": {
+    "description": "Teleport multi-select: directional.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Directional"
+    }
+  },
+  "ModifierTeleportMultiSelectClosest": {
+    "description": "Teleport multi-select: closest.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Closest"
+    }
+  },
+  "ModifierTeleportMultiSelectFarthest": {
+    "description": "Teleport multi-select: farthest.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Farthest"
+    }
+  },
+  "ModifierTeleportMultiSelectRandomHint": {
+    "description": "Hint for random multi-select.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Random as normal"
+    }
+  },
+  "ModifierTeleportMultiSelectDirectionalHint": {
+    "description": "Hint for directional multi-select.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Choose with facing direction"
+    }
+  },
+  "ModifierTeleportMultiSelectClosestHint": {
+    "description": "Hint for closest multi-select.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Closest to position first"
+    }
+  },
+  "ModifierTeleportMultiSelectFarthestHint": {
+    "description": "Hint for farthest multi-select.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Farthest from position first"
+    }
+  },
+  "ModifierBamboozleCollideTerminal": {
+    "description": "Bamboozle collide effect: terminal.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Terminal"
+    }
+  },
+  "ModifierBamboozleCollideTerminalHint": {
+    "description": "Hint for terminal collide effect.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Deadly but regular controls"
+    }
+  },
+  "ModifierBamboozleCollideCursed": {
+    "description": "Bamboozle collide effect: cursed.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Cursed"
+    }
+  },
+  "ModifierBamboozleCollideCursedHint": {
+    "description": "Hint for cursed collide effect.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Hot potato of death"
+    }
   }
 }
