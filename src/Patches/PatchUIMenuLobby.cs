@@ -61,11 +61,23 @@ namespace BoomerangFoo.Patches
     {
         static void Postfix(UIMenuLobby __instance)
         {
-            // Add impossible diffulty option
-            __instance.botDifficultySlider.SetMaxValue((int)SettingsManager.BotDifficulty.impossible);
-            var difficultyNames = __instance.botDifficultySlider.stringMap;
-            Array.Resize(ref __instance.botDifficultySlider.stringMap, __instance.botDifficultySlider.stringMap.Length + 1);
-            __instance.botDifficultySlider.stringMap[__instance.botDifficultySlider.stringMap.Length - 1] = "Impossible";
+            // Difficulty slider: Passive, Easy, Medium, Hard, Impossible (slider index = BotDifficulty + 1).
+            // Init runs every time the lobby opens, so only rebuild the labels once.
+            var slider = __instance.botDifficultySlider;
+            int wanted = (int)SettingsManager.BotDifficulty.impossible + 2;
+            if (slider.stringMap.Length != wanted)
+            {
+                var names = new I2.Loc.LocalizedString[wanted];
+                names[0] = "Passive";
+                for (int i = 0; i <= (int)SettingsManager.BotDifficulty.hard && i < slider.stringMap.Length; i++)
+                {
+                    names[i + 1] = slider.stringMap[i];
+                }
+                names[wanted - 1] = "Impossible";
+                slider.stringMap = names;
+            }
+            slider.SetMaxValue(wanted - 1);
+            BotPassive.SyncSlider(__instance);
 
             // Increase maximum number of bots
             // First change the slider
@@ -231,5 +243,22 @@ namespace BoomerangFoo.Patches
             if (circle == null) return slot.rect.center;
             return (Vector2)circle.localPosition + circle.rect.center;
         }
+    }
+
+    // Slider index 0 is Passive; everything else maps to BotDifficulty (index - 1)
+    [HarmonyPatch(typeof(UIMenuLobby), nameof(UIMenuLobby.OnChangeBotDifficultySlider))]
+    class UIMenuLobbyOnChangeBotDifficultySliderPatch
+    {
+        static void Prefix(ref int value)
+        {
+            BotPassive.Enabled = value == 0;
+            value = Math.Max(0, value - 1);
+        }
+    }
+
+    [HarmonyPatch(typeof(UIMenuLobby), nameof(UIMenuLobby.UpdateBotSliders))]
+    class UIMenuLobbyUpdateBotSlidersPatch
+    {
+        static void Postfix(UIMenuLobby __instance) => BotPassive.SyncSlider(__instance);
     }
 }

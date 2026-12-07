@@ -65,6 +65,18 @@
 		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\Newtonsoft.Json.dll</HintPath>
 		  <Private>false</Private>
 	  </Reference>
+	  <Reference Include="AstarPathfindingProject">
+		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\AstarPathfindingProject.dll</HintPath>
+		  <Private>false</Private>
+	  </Reference>
+	  <Reference Include="Drawing">
+		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\Drawing.dll</HintPath>
+		  <Private>false</Private>
+	  </Reference>
+	  <Reference Include="PackageTools">
+		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\PackageTools.dll</HintPath>
+		  <Private>false</Private>
+	  </Reference>
 	  <Reference Include="Rewired">
 		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\Rewired_Core.dll</HintPath>
 	  </Reference>
