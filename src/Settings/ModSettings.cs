@@ -22,7 +22,7 @@ namespace BoomerangFoo.Settings
         }
         public ModSettings() { }
 
-        public int MaxPlayers = 12;
+        public int MaxPlayers = 16;
 
 
     }
