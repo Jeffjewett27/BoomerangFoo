@@ -2,6 +2,7 @@
 using HarmonyLib;
 using System;
 using System.ComponentModel;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -56,11 +57,17 @@ namespace BoomerangFoo.Patches
 
         static void Postfix(UIMenuRoundEnd __instance)
         {
-            // Determine how many rows to show
+            // Determine how many rows to show: one per player, or one per team that has players.
+            // Counting teams (rather than assuming 2) supports mods that add extra teams.
             int numRows = GameManager.Instance.players.Count;
             if (Singleton<SettingsManager>.Instance.teamMatch)
             {
-                numRows = 2;
+                numRows = GameManager.Instance.players.Select(player => player.team).Where(team => team > 0).Distinct().Count();
+            }
+            // The native Init hides every score row on the tutorial level; keep them hidden.
+            if (Singleton<LevelManager>.Instance.level.isTutorialLevel)
+            {
+                numRows = 0;
             }
 
             // Show or hide them

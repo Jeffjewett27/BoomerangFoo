@@ -54,6 +54,7 @@ namespace BoomerangFoo.UI
                         newLabel.transform.SetParent(setting.gameObject.transform, false);
                         newLabel.transform.SetSiblingIndex(0);
                         newLabel.SetActive(false);
+                        ModifierSetting.WrapPowerupToggles(setting.GetChild(2));
                         modifierSetting = new ModifierSetting(ModifierSetting.Type.Powerup, "powerupSelections", "", setting.gameObject);
                         break;
                     default:
@@ -321,6 +322,21 @@ namespace BoomerangFoo.UI
             }
         }
 
+        // With 15 powerups the default width-based wrap gives 7/7/1; force 8 per row for 2 rows
+        public static void WrapPowerupToggles(Transform toggleContainer)
+        {
+            var grid = toggleContainer.GetComponent<UnityEngine.UI.GridLayoutGroup>();
+            if (grid != null)
+            {
+                grid.constraint = UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount;
+                grid.constraintCount = 8;
+            }
+            else
+            {
+                BoomerangFoo.Logger.LogWarning($"Powerup toggle container {toggleContainer.name} has no GridLayoutGroup");
+            }
+        }
+
         public void PreparePowerupToggles(PowerupType defaultPowerups, bool useLabel = true)
         {
             if (useLabel)
@@ -331,7 +347,10 @@ namespace BoomerangFoo.UI
             }
             this.defaultIndex = (int)defaultPowerups;
 
-            var toggles = gameObject.transform.GetChild(2).transform.GetComponentsInChildren<UIPowerupToggle>();
+            var toggleContainer = gameObject.transform.GetChild(2);
+            WrapPowerupToggles(toggleContainer);
+
+            var toggles = toggleContainer.GetComponentsInChildren<UIPowerupToggle>();
             powerupsActive = defaultPowerups;
             foreach (UIPowerupToggle toggle in toggles)
             {

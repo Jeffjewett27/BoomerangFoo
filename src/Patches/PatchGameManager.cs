@@ -101,7 +101,10 @@ namespace BoomerangFoo.Patches
         }
     }
 
+    // Low priority: runs after other mods' prefixes (default Priority.Normal), e.g. one that generalizes
+    // team counting, so a game mode's custom rule sets __result last and wins.
     [HarmonyPatch(typeof(GameManager), nameof(GameManager.OpponentsLeftStandingNow))]
+    [HarmonyPriority(Priority.Low)]
     class GameManagerOpponentsLeftStandingNowPatch
     {
 
@@ -238,6 +241,26 @@ namespace BoomerangFoo.Patches
                 __instance.powerupBars[i] = powerupObject.GetComponent<PowerupBar>();
 
             }
+
+            // v1.4.0: health bars are fixed HealthBar[6] arrays; PrepareRound indexes healthBars[i] per player,
+            // so 7+ players threw IndexOutOfRange and the round never left TransitionIn.
+            __instance.healthBars = GrowBars(__instance.healthBars, maxPlayers);
+            __instance.decoyHealthBars = GrowBars(__instance.decoyHealthBars, maxPlayers);
+        }
+
+        static HealthBar[] GrowBars(HealthBar[] bars, int count)
+        {
+            if (bars == null || bars.Length == 0 || bars.Length >= count) return bars;
+            int orig = bars.Length;
+            Array.Resize(ref bars, count);
+            for (int i = orig; i < count; i++)
+            {
+                HealthBar src = bars[i % orig];
+                GameObject clone = UnityEngine.Object.Instantiate(src.gameObject);
+                clone.transform.SetParent(src.transform.parent, false);
+                bars[i] = clone.GetComponent<HealthBar>();
+            }
+            return bars;
         }
     }
 }
