@@ -42,7 +42,6 @@
     <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Core" Version="5.*" />
     <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="System.Reflection.Emit" Version="4.7.0" />
     <PackageReference Include="System.Reflection.Emit.ILGeneration" Version="4.7.0" />
     <PackageReference Include="UnityEngine.Modules" Version="2019.2.21.10310285" IncludeAssets="compile" />
@@ -60,6 +59,11 @@
 	  </Reference>
 	  <Reference Include="FMODUnity">
 		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\FMODUnity.dll</HintPath>
+	  </Reference>
+	  <!-- Shipped with the game (Unity's Newtonsoft package); compile against it, don't package it -->
+	  <Reference Include="Newtonsoft.Json">
+		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\Newtonsoft.Json.dll</HintPath>
+		  <Private>false</Private>
 	  </Reference>
 	  <Reference Include="Rewired">
 		  <HintPath>$(GamePath)\Boomerang Fu_Data\Managed\Rewired_Core.dll</HintPath>
@@ -82,7 +86,6 @@
 		<MakeDir Directories="$(PluginDir)" />
 	    <ItemGroup>
 		    <MyOutputFiles Include="$(OutputPath)\$(AssemblyName).dll" />
-			<MyOutputFiles Include="$(OutputPath)Newtonsoft.Json.dll" />
 	    </ItemGroup>
 		
 	    <Copy SourceFiles="@(MyOutputFiles)" DestinationFolder="$(PluginDir)" SkipUnchangedFiles="true" />
@@ -105,7 +108,6 @@
 		
 		<MakeDir Directories="$(PluginsDir)" />
 		<Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(PluginsDir)" />
-		<Copy SourceFiles="$(OutputPath)Newtonsoft.Json.dll" DestinationFolder="$(PluginsDir)" />
 		<!--<Exec Command="powershell -Command &quot;if (Test-Path '$(ReleaseZip)') { Remove-Item '$(ReleaseZip)' } ; Compress-Archive -Path $(ExportDir)\BoomerangFu\* -DestinationPath $(ReleaseZip)&quot;" Condition=" '$(OS)' == 'Windows_NT' " />-->
 		<Exec Condition=" '$(OS)' == 'Windows_NT' "
 			Command='tar -a -c -f "$(ReleaseZip)" -C "$(ExportDir)BoomerangFu" "*"' />
@@ -127,5 +129,6 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Localization\localization.json" />
+    <EmbeddedResource Include="Spawns\level_spawns.json" />
   </ItemGroup>
 </Project>

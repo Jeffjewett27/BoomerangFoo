@@ -24,6 +24,9 @@ public class BoomerangFoo : BaseUnityPlugin
         var harmony = new Harmony("Jeffjewett27.patch");
         harmony.PatchAll();
 
+        // Extra spawn points for >6 players (generated with the spawn probe tool)
+        Spawns.LevelSpawnData.Load();
+
         // Register powerup hooks
         CustomPowerup.Registered.Add(BamboozlePowerup.Instance);
         CustomPowerup.Registered.Add(DecoyPowerup.Instance);

@@ -1,0 +1,5 @@
+{
+  "LevelDrift": [{"x": -11.152, "y": 9.863, "parent": "Level/Gameplay/Movers/MovingFloor", "parentIndices": [0, 2, 0, 0], "local": [-6.644, -5.197, -3.000]}, {"x": 21.848, "y": -8.137, "parent": "Level/Gameplay/Movers/MovingFloor (1)", "parentIndices": [0, 2, 0, 1], "local": [16.181, 5.177, -3.000]}, {"x": -20.152, "y": 9.863, "parent": "Level/Gameplay/Movers/MovingFloor", "parentIndices": [0, 2, 0, 0], "local": [-15.644, -5.197, -3.000]}, {"x": -3.652, "y": -9.637, "parent": "Level/Gameplay/Movers/MovingFloor (1)", "parentIndices": [0, 2, 0, 1], "local": [-9.319, 3.677, -3.000]}, {"x": 27.848, "y": -20.137}, {"x": 3.848, "y": 12.863, "parent": "Level/Gameplay/Movers/MovingFloor", "parentIndices": [0, 2, 0, 0], "local": [8.356, -2.197, -3.000]}],
+  "LevelEnclosed": [{"x": -2.838, "y": -5.776}, {"x": -17.838, "y": -2.776}, {"x": -1.338, "y": 16.724}, {"x": 18.162, "y": 1.724}, {"x": 7.662, "y": -1.276}, {"x": 9.162, "y": 18.224}],
+  "LevelMiniIsland": [{"x": -0.180, "y": -8.511}, {"x": 10.320, "y": 10.989}, {"x": -12.180, "y": -11.511}, {"x": -1.680, "y": 10.989}, {"x": -16.680, "y": 4.989}, {"x": 5.820, "y": 27.489}]
+}
