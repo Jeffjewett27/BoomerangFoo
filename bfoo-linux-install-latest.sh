@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+if [[ ! -t 0 ]]; then
+  exec konsole -e bash "$0" "$@"
+fi
+
 set -u
 
 APPID="965680"
@@ -6,7 +11,9 @@ REPO="Jeffjewett27/BoomerangFoo"
 
 say() { printf '%s\n' "$*"; }
 warn() { printf 'WARN: %s\n' "$*" >&2; }
-die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+die() { printf 'ERROR: %s\n' "$*" >&2; 
+  read -p "Press ENTER to close.";
+  exit 1; }
 
 need_cmd() { command -v "$1" >/dev/null 2>&1 || die "Missing dependency: $1"; }
 
@@ -103,7 +110,7 @@ say "Installing (overwrite matching files; do not delete anything)..."
 # -o overwrite, -q quiet; unzip never deletes extra files in destination
 unzip -o -q "$zipfile" -d "$GAME_DIR" || die "Unzip failed"
 
-# Proton/Wine DLL override (optional)
+# Proton/Wine DLL override
 if command -v protontricks >/dev/null 2>&1; then
   protontricks -c "wine reg add 'HKCU\Software\Wine\DllOverrides' /v winhttp /t REG_SZ /d native,builtin /f" "$APPID"
 elif command -v flatpak >/dev/null 2>&1 && flatpak info com.github.Matoking.protontricks >/dev/null 2>&1; then
@@ -111,7 +118,8 @@ elif command -v flatpak >/dev/null 2>&1 && flatpak info com.github.Matoking.prot
 else
   warn "protontricks not installed; skipping Wine DLL override."
   warn "If the mod doesn't load under Proton, install protontricks and add winhttp override (native,builtin)."
-  warn "Follow this guide: https://docs.bepinex.dev/articles/advanced/proton_wine.html"
+  die "Follow this guide: https://docs.bepinex.dev/articles/advanced/proton_wine.html"
 fi
 
-say "Done."
+say "Installation complete."
+read -p "Press ENTER (or close this window) to finish."

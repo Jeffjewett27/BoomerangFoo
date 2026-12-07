@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Linux installer archive (attached to GitHub releases, rebuilt from the .sh)
+bfoo-linux-install-latest.tar.gz
