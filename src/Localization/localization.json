@@ -808,5 +808,40 @@
     "translations": {
       "English": "Hot potato of death"
     }
+  },
+  "GameSpeedModifier": {
+    "description": "Modifier to change the gameplay speed multiplier.",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Game Speed"
+    }
+  },
+  "ModifierGameSpeedHint": {
+    "description": "Hint for changing the speed of the gameplay. For example, 2x speed",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Set the speed of the gameplay to %s%"
+    }
+  },
+  "ModifierGameSpeedValue": {
+    "description": "Value of the gameplay speed modifier",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "%s%"
+    }
+  },
+  "ModifierGameSpeedHintDefault": {
+    "description": "Hint for the gameplay speed modifier being normal speed",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Normal gameplay speed"
+    }
+  },
+  "ModifierGameSpeedValueDefault": {
+    "description": "Value of the gameplay speed modifier is normal",
+    "contributions": "Jeff Jewett",
+    "translations": {
+      "English": "Normal"
+    }
   }
 }
