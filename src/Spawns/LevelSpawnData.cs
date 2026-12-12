@@ -44,15 +44,15 @@ namespace BoomerangFoo.Spawns
             return Levels.TryGetValue(sceneName, out var pts) ? pts : null;
         }
 
-        // Merged per level: embedded data < BepInEx/level_spawns.json (spawn probe output) < plugins/BoomerangFoo/level_spawns.json
+        // Merged per level: embedded data < level_spawns.json next to the plugin DLL (plugins/ or plugins/BoomerangFoo/)
         public static void Load()
         {
             levels = new Dictionary<string, List<SpawnPointData>>();
             try { Merge(ReadEmbedded(), "embedded"); }
             catch (Exception e) { BoomerangFoo.Logger.LogWarning("Embedded level spawns failed to load: " + e.Message); }
 
-            MergeFile(Path.Combine(BepInEx.Paths.BepInExRootPath, FileName));
-            MergeFile(Path.Combine(Path.Combine(BepInEx.Paths.PluginPath, "BoomerangFoo"), FileName));
+            string dllDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            if (!string.IsNullOrEmpty(dllDir)) MergeFile(Path.Combine(dllDir, FileName));
             BoomerangFoo.Logger.LogInfo($"Level spawns loaded for {levels.Count} levels");
         }
 
